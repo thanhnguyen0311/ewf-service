@@ -441,28 +441,20 @@ public class ProductServiceImpl implements ProductService {
         if (price == null) price = new Price();
         if (price.getManualShippingCost() != null && price.getManualShippingCost() > 0.0) totalShipCost = price.getManualShippingCost();
 
+        if (price.getPromotion() != null && price.getPromotion() > 0.0) {
+            totalQB3 = totalQB3 * (100-price.getPromotion()) / 100;
+        }
         productPrice = totalQB3 + totalShipCost;
 
-
-        if (price.getPromotion() != null && price.getPromotion() > 0.0) {
-            comparePrice = productPrice;
-            productPrice = productPrice * (100-price.getPromotion()) / 100;
-        }
-        else {
-            if (price.getAmazonPrice() != null) {
-                if (productPrice < price.getAmazonPrice()*0.95) {
-                    productPrice = price.getAmazonPrice()*0.95;
-                }
-
+        if (price.getAmazonPrice() != null) {
+            if (productPrice < price.getAmazonPrice()*0.95) {
+                productPrice = price.getAmazonPrice()*0.95;
             }
 
-            if (price.getEwfdirectManualPrice() != null && price.getEwfdirectManualPrice() > 0) {
-                productPrice = price.getEwfdirectManualPrice();
-            }
         }
-
-
-
+        if (price.getEwfdirectManualPrice() != null && price.getEwfdirectManualPrice() > 0) {
+            productPrice = price.getEwfdirectManualPrice();
+        }
 
         price.setShippingCost(totalShipCost);
         price.setTotalQB3(totalQB3);
@@ -683,8 +675,6 @@ public class ProductServiceImpl implements ProductService {
         if (dto.getImages() != null) product.setImages(imageService.buildJsonString(dto.getImages()));
         if (dto.getEwfdirectManualPrice() != null) product.getPrice().setEwfdirectManualPrice(dto.getEwfdirectManualPrice());
         if (dto.getPromotion() != null) product.getPrice().setPromotion(dto.getPromotion());
-
-
     }
 
     private ProductDetailResponseDto toProductDetailResponseDto(Product product) {

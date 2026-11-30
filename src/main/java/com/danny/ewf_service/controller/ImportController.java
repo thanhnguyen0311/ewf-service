@@ -84,10 +84,12 @@ public class ImportController {
     @GetMapping("/data")
     public ResponseEntity<?> importData() {
         try {
-            String filepath = "/data/skus.csv";
+            String filepath = "src/main/resources/data/skus.csv";
             String filepath2 = "/data/product_report_day.csv";
+            List<Product> products = productService.getListProductFromCsvFile("src/main/resources/data/skus.csv");
+            spreadsheetService.updateProductData(new String[]{"Title","Description", "UPC", "Finish", "PIECES", "Chair Type", "Bed Types", "Size & Shape", "Style", "Collection", "ASIN", "Luxe", "Group ID", "Main Category", "Shipping", "Sub Category"});
+//            productsImport.updateShippingMethod(csvWriter.skuListFromCsv(filepath));
 //            amazonDataExport.extractDataFromAmazon(new ArrayList<>());
-//            List<Product> products = productService.getListProductFromCsvFile("src/main/resources/data/skus.csv");
 //            productExport.exportReview(products, "review.csv");
 //            amazonDataExport.extractDataFromAmazon(products);
 //            imagesImport.updateProductImages(products);
@@ -104,10 +106,8 @@ public class ImportController {
 //            });
 //            productsImport.updateSaleChannel("src/main/resources/data/skus.csv");
 //            shopifyExport.exportProductCustomLabel("custom_label.csv");
-            shopifyExport.exportShopifyProductsPrice("shopify_products_price_06_23.csv");
+//            shopifyExport.exportShopifyProductsPrice("shopify_products_price_06_23.csv");
 //            shopifyExport.exportProductType("product_type.csv");
-
-
             return ResponseEntity.ok().body("SUCCESS");
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
