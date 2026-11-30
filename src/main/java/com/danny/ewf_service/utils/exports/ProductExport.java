@@ -211,5 +211,36 @@ public class ProductExport {
         }
     }
 
+    public void exportProductLTL(List<Product> products) {
+        String[] header = {
+                "Handle",
+                "Title",
+                "Variant SKU",
+                "Variant Grams",
+                "Option1 Name",
+                "Option1 Value",
+                "Option1 Linked To",
+                "Option2 Name",
+                "Option2 Value",
+                "Option2 Linked To",
+                "Option3 Name",
+                "Option3 Value",
+                "Option3 Linked To"
+        };
+
+        List<String[]> rows = new ArrayList<>();
+        rows.add(header);
+        for (Product product : products) {
+            if (product.getShippingMethod() != null && product.getShippingMethod().equals("LTL")) rows.add(new String[]{
+                    product.getSku().toLowerCase(),
+                    product.getTitle(),
+                    product.getSku().toUpperCase(),
+                    "22679.6185"
+
+            });
+        }
+        csvWriter.exportToCsv(rows, "productLTL.csv");
+    }
+
 
 }

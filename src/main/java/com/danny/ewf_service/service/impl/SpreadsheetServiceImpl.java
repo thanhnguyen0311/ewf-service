@@ -186,12 +186,12 @@ public class SpreadsheetServiceImpl implements SpreadsheetService {
                     if (header.equals("Style")) productDetail.setStyle(value);
                     if (header.equals("Collection")) productDetail.setCollection(value);
                     if (header.equals("ASIN")) product.setAsin(value);
-
+                    if (header.equals("Product Types")) productDetail.setProductType(value);
                     if (header.equals("Title")) product.setTitle(value);
                     if (header.equals("Description")) productDetail.setDescription(value);
                     if (header.equals("HTML Description")) productDetail.setHtmlDescription(value);
-                    if (header.equals("Meta Description")) productDetail.setMetaDescription(value);
-                    if (header.equals("Meta Title")) productDetail.setMetaTitle(value);
+//                    if (header.equals("Meta Description")) productDetail.setMetaDescription(value);
+//                    if (header.equals("Meta Title")) productDetail.setMetaTitle(value);
                 }
 
                 sb.append(", ").append(header).append("=").append(value);

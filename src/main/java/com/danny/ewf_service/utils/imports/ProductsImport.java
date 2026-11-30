@@ -521,4 +521,29 @@ public class ProductsImport {
         }
     }
 
+    public void updateShippingMethod(List<String> skuList) {
+        try {
+            List<Product> products = productRepository.findAllProducts();
+            for (Product product : products) {
+                List<ProductComponent> productComponents = product.getComponents();
+                if (productComponents != null && !productComponents.isEmpty()) {
+                    boolean shippingMethodUpdated = false;
+                    for (ProductComponent productComponent : productComponents) {
+                        if (skuList.contains(productComponent.getComponent().getSku())) {
+                            product.setShippingMethod("LTL");
+                            productRepository.save(product);
+                            shippingMethodUpdated = true;
+                            System.out.println("Updated SKU: " + product.getSku() + " VALUES : " + product.getShippingMethod());
+                        }
+                        if (shippingMethodUpdated) break;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+
+    }
+
 }

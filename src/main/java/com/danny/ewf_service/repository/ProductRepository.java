@@ -182,6 +182,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             pd.pieces as pieces,
             pd.chairType as chairType,
             pd.description as description,   
+            pd.htmlDescription as htmlDescription,   
                     
                         
             p.subProducts as subProducts
