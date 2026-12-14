@@ -87,7 +87,8 @@ public class ImportController {
             String filepath = "src/main/resources/data/skus.csv";
             String filepath2 = "/data/product_report_day.csv";
             List<Product> products = productService.getListProductFromCsvFile("src/main/resources/data/skus.csv");
-            spreadsheetService.updateProductData(new String[]{"Title","Description", "UPC", "Finish", "PIECES", "Chair Type", "Bed Types", "Size & Shape", "Style", "Collection", "ASIN", "Luxe", "Group ID", "Main Category", "Shipping", "Sub Category"});
+            productsImport.importProductDetails();
+//            spreadsheetService.updateProductData(new String[]{"Title","Description", "UPC", "Finish", "PIECES", "Chair Type", "Bed Types", "Size & Shape", "Style", "Collection", "ASIN", "Luxe", "Group ID", "Main Category", "Shipping", "Sub Category"});
 //            productsImport.updateShippingMethod(csvWriter.skuListFromCsv(filepath));
 //            amazonDataExport.extractDataFromAmazon(new ArrayList<>());
 //            productExport.exportReview(products, "review.csv");

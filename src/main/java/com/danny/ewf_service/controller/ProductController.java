@@ -89,10 +89,6 @@ public class ProductController {
         }
     }
 
-
-
-
-
     @GetMapping("")
     public ResponseEntity<List<ProductManagementDto>> getAllProduct() {
         try {

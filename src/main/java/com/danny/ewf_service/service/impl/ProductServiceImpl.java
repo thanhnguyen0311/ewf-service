@@ -263,10 +263,12 @@ public class ProductServiceImpl implements ProductService {
                 Product product = optionalProduct.get();
                 Price price = product.getPrice();
                 if (product.getPrice() == null) price = new Price();
+
                 if (!productPriceRequestDto.getManualShippingCost().isEmpty()) {
                     price.setManualShippingCost(Double.valueOf(productPriceRequestDto.getManualShippingCost()));
                     price.setEwfdirect(price.getTotalQB3() + price.getShippingCost());
                 }
+
                 if (!productPriceRequestDto.getManualPrice().isEmpty() && !productPriceRequestDto.getManualPrice().equals("0")) {
                     price.setEwfdirectManualPrice(Double.valueOf(productPriceRequestDto.getManualPrice()));
                     price.setEwfdirect(Double.valueOf(productPriceRequestDto.getManualPrice()));
