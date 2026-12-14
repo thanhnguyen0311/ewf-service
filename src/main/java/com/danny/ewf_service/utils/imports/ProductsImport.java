@@ -105,11 +105,11 @@ public class ProductsImport {
 //                String type;
 //                String category;
 //                String shipping;
-                String mainCategory;
-                String subCategory;
-                String bedType;
-                String sizeShape;
-                String style;
+//                String mainCategory;
+//                String subCategory;
+//                String bedType;
+//                String sizeShape;
+//                String style;
 //                String isLuxe;
 //                String productType;
 //                String groupID;
@@ -121,30 +121,18 @@ public class ProductsImport {
 //                String style;
 //                String collection;
 //                String asin;
+                String title;
+                String description;
+                String htmlDescription;
+
 
                 String[] columns;
 
                 while ((columns = csvReader.readNext()) != null) {
                     productSku = getValueByIndex(columns, 0);
-//                    type = getValueByIndex(columns, 1);
-//                    category = getValueByIndex(columns, 2);
-//                    shipping = getValueByIndex(columns, 3);
-                    mainCategory = getValueByIndex(columns, 1);
-                    subCategory = getValueByIndex(columns, 2);
-                    bedType = getValueByIndex(columns, 3);
-                    sizeShape = getValueByIndex(columns, 4);
-                    style = getValueByIndex(columns, 5);
-//                    isLuxe = getValueByIndex(columns, 5);
-//                    productType = getValueByIndex(columns, 6);
-//                    groupID = getValueByIndex(columns, 7);
-//                    upc = getValueByIndex(columns, 8);
-//                    finish = getValueByIndex(columns, 9);
-//                    pieces = getValueByIndex(columns, 10);
-//                    chairTypes = getValueByIndex(columns, 11);
-//                    sizeShape = getValueByIndex(columns, 12);
-//                    style = getValueByIndex(columns, 13);
-//                    collection = getValueByIndex(columns, 14);
-//                    asin = getValueByIndex(columns, 15);
+                    htmlDescription = getValueByIndex(columns, 1);
+                    description = getValueByIndex(columns, 2);
+                    title = getValueByIndex(columns, 3);
 
 
                     if (productSku.isEmpty()) {
@@ -166,11 +154,9 @@ public class ProductsImport {
                     ProductDetail productDetail = product.getProductDetail();
                     if (productDetail == null) productDetail = new ProductDetail();
 
-                    if (!mainCategory.isEmpty()) productDetail.setMainCategory(mainCategory);
-                    if (!subCategory.isEmpty()) productDetail.setSubCategory(subCategory);
-                    if (!bedType.isEmpty()) productDetail.setBedType(bedType);
-                    if (!sizeShape.isEmpty()) productDetail.setSizeShape(sizeShape);
-                    if (!style.isEmpty()) productDetail.setStyle(style);
+                    if (!htmlDescription.isEmpty()) productDetail.setHtmlDescription(htmlDescription);
+                    if (!description.isEmpty()) productDetail.setDescription(description);
+                    if (!title.isEmpty()) product.setTitle(title);
 //                    if (!type.isEmpty()) product.setType(type);
 //                    if (!category.isEmpty()) product.setCategory(category);
 //                    if (!shipping.isEmpty()) product.setShippingMethod(shipping);
@@ -542,8 +528,6 @@ public class ProductsImport {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-
     }
 
 }
