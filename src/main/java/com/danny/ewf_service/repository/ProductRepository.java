@@ -177,13 +177,14 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             p.title as title,
             p.type as type,
             pd.productType as productType,
-            pd.isLuxe as isLuxe,
             pd.groupID as groupID,
             pd.pieces as pieces,
             pd.chairType as chairType,
             pd.description as description,   
             pd.htmlDescription as htmlDescription,   
-                    
+            pd.subTitle as subTitle,
+            pd.subDescription as subDescription,
+            p.brand as brand,        
                         
             p.subProducts as subProducts
             

@@ -24,11 +24,13 @@ public interface ProductManagementDto {
     String getTitle();
     String getType();
     String getProductType();
-    String getIsLuxe();
     String getGroupID();
     String getPieces();
     String getChairType();
     String getDescription();
+    String getBrand();
+    String getSubTitle();
+    String getSubDescription();
     List<String> getSubProducts();
 
 }
