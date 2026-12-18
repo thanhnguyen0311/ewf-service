@@ -74,4 +74,11 @@ public class ProductDetail {
     @Column(name = "meta_title")
     private String metaTitle;
 
+    @Column(name = "sub_title")
+    private String subTitle;
+
+    @Column(name = "sub_description")
+    private String subDescription;
+
+
 }

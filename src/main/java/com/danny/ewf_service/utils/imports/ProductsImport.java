@@ -76,7 +76,6 @@ public class ProductsImport {
     );
 
 
-    @Transactional
     public void importProductDetails() {
         try (InputStream file = getClass().getResourceAsStream("/data/skus.csv");
              BufferedReader reader = new BufferedReader(new InputStreamReader(file, StandardCharsets.UTF_8))) {
@@ -121,23 +120,27 @@ public class ProductsImport {
 //                String style;
 //                String collection;
 //                String asin;
-                String title;
-                String description;
-                String htmlDescription;
+                String titleDirect;
+                String descriptionDirect;
+                String titleMain;
+                String descriptionMain;
 
 
                 String[] columns;
 
                 while ((columns = csvReader.readNext()) != null) {
                     productSku = getValueByIndex(columns, 0);
-                    htmlDescription = getValueByIndex(columns, 1);
-                    description = getValueByIndex(columns, 2);
-                    title = getValueByIndex(columns, 3);
+                    titleDirect = getValueByIndex(columns, 1);
+                    descriptionDirect = getValueByIndex(columns, 2);
+                    titleMain = getValueByIndex(columns, 3);
+                    descriptionMain = getValueByIndex(columns, 4);
 
 
                     if (productSku.isEmpty()) {
                         continue;
                     }
+
+                    if (productSku.equals("SKU")) continue;
                     System.out.println("Processing SKU: " + productSku);
                     String normalizedSku = productSku.replaceAll("[\\p{C}]", "").trim();
 
@@ -153,30 +156,15 @@ public class ProductsImport {
 
                     ProductDetail productDetail = product.getProductDetail();
                     if (productDetail == null) productDetail = new ProductDetail();
-
-                    if (!htmlDescription.isEmpty()) productDetail.setHtmlDescription(htmlDescription);
-                    if (!description.isEmpty()) productDetail.setDescription(description);
-                    if (!title.isEmpty()) product.setTitle(title);
-//                    if (!type.isEmpty()) product.setType(type);
-//                    if (!category.isEmpty()) product.setCategory(category);
-//                    if (!shipping.isEmpty()) product.setShippingMethod(shipping);
-//                    if (!mainCategory.isEmpty()) productDetail.setMainCategory(mainCategory);
-//                    if (!isLuxe.isEmpty()) productDetail.setIsLuxe(true);
-//                    if (!productType.isEmpty()) productDetail.setProductType(productType);
-//                    if (!groupID.isEmpty()) productDetail.setGroupID(groupID);
-//                    if (!upc.isEmpty()) product.setUpc(upc);
-//                    if (!finish.isEmpty()) productDetail.setFinish(finish);
-//                    if (!pieces.isEmpty()) productDetail.setPieces(pieces);
-//                    if (!chairTypes.isEmpty()) productDetail.setChairType(chairTypes);
-//                    if (!sizeShape.isEmpty()) productDetail.setSizeShape(sizeShape);
-//                    if (!style.isEmpty()) productDetail.setStyle(style);
-//                    if (!collection.isEmpty()) productDetail.setCollection(collection);
-//                    if (!asin.isEmpty()) product.setAsin(asin);
+                    if (titleDirect.isEmpty()) product.setTitle(titleMain);
+                    if (!descriptionDirect.isEmpty()) productDetail.setDescription(descriptionDirect);
+                    if (!titleMain.isEmpty()) productDetail.setSubTitle(titleMain);
+                    if (!descriptionMain.isEmpty()) productDetail.setSubDescription(descriptionMain);
 
                     product.setProductDetail(productDetail);
 
                     productRepository.save(product);
-                    System.out.println("Updated SKU: " + normalizedSku + " | " + product.getProductDetail().toString());
+                    System.out.println("Updated SKU: " + normalizedSku + " | " + product.getTitle());
                 }
             }
 

@@ -107,4 +107,8 @@ public class Product implements Serializable {
     @Type(JsonType.class)
     @Column(name = "sub_products", columnDefinition = "json")
     private List<String> subProducts;
+
+    @Column(name = "brand")
+    private String brand;
+
 }
